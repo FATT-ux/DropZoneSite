@@ -122,7 +122,7 @@ export default function BasketPage() {
                     <div className={styles.items}>
                         {items.map(item => (
                             <div key={item.id} className={styles.item}>
-                                <img src={`http://localhost:5000${item.image}`} alt={item.name} className={styles.image} />
+                                <img src={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}${item.image}`} alt={item.name} className={styles.image} />
                                 <div className={styles.info}>
                                     <h3 className={styles.name}>{item.name}</h3>
                                     <p className={styles.price}>{item.price} р.</p>

@@ -9,7 +9,12 @@ export default function ShopCard({ id, name, description, price, image, rating, 
     <div className={styles.cardWrap}>
       <Link href={`/Item/${id}`} className={styles.card}>
         <div className={styles.imageWrap}>
-          <img src={`http://localhost:5000${image}`} alt={name} className={styles.image} />
+          <img
+  src={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}${image}`}
+  alt={name}
+  className={styles.image}
+/>
+
         </div>
 
         <div className={styles.info}>

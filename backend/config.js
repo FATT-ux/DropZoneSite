@@ -1,3 +1,3 @@
 module.exports = {
-    secret: 'SECRET_KEY_RANDOM' 
+    secret: process.env.SECRET_KEY || 'SECRET_KEY_RANDOM'
 };

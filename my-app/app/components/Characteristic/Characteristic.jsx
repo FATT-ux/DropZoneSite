@@ -64,14 +64,19 @@ export default function Characteristic({id}) {
             ) : null}
 
             {activeButton == 3 ? (
-              <div className={styles.infoImg}>
-                {data.size_chart ? (
-                  <img src={`http://localhost:5000${data.size_chart}`} className={styles.imgSize} alt="Размерная сетка" />
-                ) : (
-                  <p>Размерная сетка отсутствует</p>
-                )}
-              </div>
-            ) : null}
+  <div className={styles.infoImg}>
+    {data?.size_chart ? (
+      <img
+        src={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}${data.size_chart}`}
+        className={styles.imgSize}
+        alt="Размерная сетка"
+      />
+    ) : (
+      <p>Размерная сетка отсутствует</p>
+    )}
+  </div>
+) : null}
+
 
         </div>
 

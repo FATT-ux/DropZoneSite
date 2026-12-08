@@ -37,9 +37,11 @@ export default function Header() {
         const timer = setTimeout(async () => {
             setLoadingSearch(true);
             try {
+                const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
                 const res = await fetch(
-                    `http://localhost:5000/search?query=${encodeURIComponent(searchQuery)}`
+                    `${apiUrl}/search?query=${encodeURIComponent(searchQuery)}`
                 );
+
                 const data = await res.json();
                 setResults(data.products);
                 setShowDropdown(true);
@@ -115,10 +117,11 @@ export default function Header() {
                                         onClick={() => setShowDropdown(false)}
                                     >
                                         <img
-                                            src={`http://localhost:5000${product.image}`}
-                                            alt={product.name}
-                                            className={styles.dropdownImage}
-                                        />
+    src={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}${product.image}`}
+    alt={product.name}
+    className={styles.dropdownImage}
+/>
+
                                         <div>
                                             <p className={styles.dropdownName}>{product.name}</p>
                                             <p className={styles.dropdownPrice}>{product.price} ₽</p>

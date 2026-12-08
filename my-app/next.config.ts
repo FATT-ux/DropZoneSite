@@ -1,15 +1,17 @@
 import type { NextConfig } from "next";
 
+const apiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
         source: '/api/:path*',
-        destination: 'http://localhost:5000/api/:path*', 
+        destination: `${apiUrl}/api/:path*`,
       },
       {
-        source: '/images/:path*',        
-        destination: 'http://localhost:5000/images/:path*', 
+        source: '/images/:path*',
+        destination: `${apiUrl}/images/:path*`,
       },
     ];
   },

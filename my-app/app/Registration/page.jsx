@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import axios from 'axios';
 import styles from './Registration.module.css';
+import api from '../Lib/axios';
 
 export default function Registration() {
   const router = useRouter();
@@ -21,10 +22,7 @@ export default function Registration() {
     setLoading(true);
 
     try {
-      const { data } = await axios.post(
-        'http://localhost:5000/auth/registration',
-        form
-      );
+      const { data } = await api.post('/auth/registration', form);
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
       window.location.href = '/'

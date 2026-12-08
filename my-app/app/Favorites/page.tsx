@@ -80,10 +80,10 @@ export default function FavoritesPage() {
                     {data.map((obj) => (
                         <div key={obj.id} className={styles.card}>
                             <img
-                                src={`http://localhost:5000${obj.image}`}
-                                alt={obj.name}
-                                className={styles.image}
-                            />
+    src={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}${obj.image}`}
+    alt={obj.name}
+    className={styles.image}
+/>
                             <div className={styles.info}>
                             <h3 className={styles.name}>{obj.name}</h3>
                             <p className={styles.price}>{obj.price} р.</p>

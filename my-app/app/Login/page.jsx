@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import axios from 'axios';
 import styles from './Login.module.css';
+import api from '../Lib/axios';
 
 export default function Login() {
   const router = useRouter();
@@ -21,10 +22,7 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const { data } = await axios.post(
-        'http://localhost:5000/auth/login',
-        form
-      );
+      const { data } = await api.post('/auth/login', form);
 
       // Сохраняем токен и пользователя
       localStorage.setItem('token', data.token);

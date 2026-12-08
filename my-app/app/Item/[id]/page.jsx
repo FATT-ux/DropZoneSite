@@ -18,10 +18,10 @@ export default async function Page({ params }) {
 
             <div className={styles.products}>
                 <img 
-                    src={`http://localhost:5000${re.image}`} 
-                    alt={re.name} 
-                    className={styles.img} 
-                />
+    src={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'}${re.image}`} 
+    alt={re.name} 
+    className={styles.img} 
+/>
                 <div className={styles.text}>
                     <p className={styles.title}>{re.name}</p>
                     <p className={styles.price}>{re.price} р.</p>

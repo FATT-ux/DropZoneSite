@@ -1,11 +1,18 @@
 const { Pool } = require('pg');
 
-const pool = new Pool({
-    user: 'postgres',
-    host: 'localhost',
-    database: 'DropZone',
-    password: 'Ab9130556672', 
-    port: 5432,
-});
+const pool = new Pool(
+    process.env.DATABASE_URL
+        ? {
+              connectionString: process.env.DATABASE_URL,
+              ssl: { rejectUnauthorized: false }
+          }
+        : {
+              user: 'postgres',
+              host: 'localhost',
+              database: 'DropZone',
+              password: 'Ab9130556672',
+              port: 5432,
+          }
+);
 
 module.exports = pool;
